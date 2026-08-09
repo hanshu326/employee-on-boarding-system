@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Department{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+            <h3>✏️ Edit Department</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Department Name</label>
+
+                    <input type="text"
+                           name="department"
+                           class="form-control"
+                           value="{{ department.department_name }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Manager</label>
+
+                    <input type="text"
+                           name="manager"
+                           class="form-control"
+                           value="{{ department.manager }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+
+                    <input type="text"
+                           name="location"
+                           class="form-control"
+                           value="{{ department.location }}"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-warning">
+                    💾 Update
+                </button>
+
+                <a href="{{ url_for('departments') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Announcements
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+            <h3>📢 Company Announcements</h3>
+
+            {% if session.get("role") == "Admin" %}
+            <a href="/add_announcement" class="btn btn-light">
+                ➕ Add Announcement
+            </a>
+            {% endif %}
+
+        </div>
+
+        <div class="card-body">
+
+            {% if announcements %}
+
+                {% for announcement in announcements %}
+
+                <div class="card mb-3 border-primary">
+
+                    <div class="card-header bg-light">
+
+                        <h5>{{ announcement.title }}</h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>{{ announcement.message }}</p>
+
+                        <small class="text-muted">
+                            Posted on: {{ announcement.created_at }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="alert alert-info text-center">
+
+                    No announcements available.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

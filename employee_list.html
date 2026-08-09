@@ -1,0 +1,338 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Employees
+{% endblock %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Employee List</h2>
+
+<!-- Summary Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body text-center">
+                <h5>Total Employees</h5>
+                <h2>{{ employees.total }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body text-center">
+                <h5>Active Employees</h5>
+                <h2>{{ employees.items|selectattr('status','equalto','Active')|list|length }}</h2> 
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark shadow">
+            <div class="card-body text-center">
+                <h5>Departments</h5>
+                <h2> {{ employees.items|map(attribute='department')|unique|list|length }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Search -->
+
+ <div class="row mb-4">
+
+    <div class="col-md-8">
+
+         <form method="GET" action="/employees" class="row g-2 mb-3">
+
+    <div class="col-md-5">
+        <input
+            type="text"
+            name="search"
+            value="{{ search or '' }}"
+            class="form-control"
+            placeholder="Search by Name, Email or Department">
+    </div>
+
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+
+            <option value="">All Status</option>
+
+            <option value="Active"
+                {% if status == "Active" %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="Inactive"
+                {% if status == "Inactive" %}selected{% endif %}>
+                Inactive
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            Search
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a href="/employees" class="btn btn-secondary w-100">
+            Reset
+        </a>
+    </div>
+
+</form>
+    </div>
+
+</div>
+    <div class="col-md-4 text-end">
+
+        <a href="/export_excel" class="btn btn-success">
+            Download Excel
+        </a>
+        <a href="/export_pdf" class="btn btn-danger">
+           Download PDF
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Employee Table -->
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover table-striped align-middle">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Photo</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Joining Date</th>
+            <th>Status</th>
+            <th>Role</th>
+            <th>Document</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for employee in employees.items %}
+
+    <tr>
+
+        <td>{{ employee.id }}</td>
+
+        <td>
+
+            {% if employee.photo %}
+
+            <img src="{{ url_for('static', filename='uploads/' + employee.photo) }}"
+                 width="70"
+                 height="70"
+                 class="rounded-circle">
+
+            {% else %}
+
+            No Photo
+
+            {% endif %}
+
+        </td>
+
+        <td>{{ employee.first_name }}</td>
+
+        <td>{{ employee.last_name }}</td>
+
+        <td>{{ employee.email }}</td>
+
+        <td>{{ employee.phone }}</td>
+
+        <td>{{ employee.department }}</td>
+
+        <td>{{ employee.designation }}</td>
+
+        <td>{{ employee.joining_date }}</td>
+
+        <td>
+
+            {% if employee.status == "Active" %}
+
+            <span class="badge bg-success">
+                Active
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-danger">
+                Inactive
+            </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            {% if employee.role == "Admin" %}
+
+            <span class="badge bg-danger">
+                Admin
+            </span>
+
+            {% elif employee.role == "HR" %}
+
+            <span class="badge bg-primary">
+                HR
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-secondary">
+                Employee
+            </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            {% if employee.document %}
+
+            <a href="{{ url_for('static', filename='documents/' + employee.document) }}"
+               target="_blank"
+               class="btn btn-success btn-sm">
+
+                Download
+
+            </a>
+
+            {% else %}
+
+            No Document
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            <a href="/view_employee/{{ employee.id }}"
+               class="btn btn-info btn-sm">
+
+                View
+
+            </a>
+
+            <a href="/edit_employee/{{ employee.id }}"
+               class="btn btn-warning btn-sm">
+
+                Edit
+
+            </a>
+
+            {% if session.get("role") == "Admin" %}
+
+            <a href="/delete_employee/{{ employee.id }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Are you sure you want to delete this employee?')">
+
+                Delete
+
+            </a>
+
+            @app.route("/employee_id/<int:id>")
+def employee_id(id):
+
+    employee = Employee.query.get_or_404(id)
+
+    return render_template(
+        "employee_id.html",
+        employee=employee
+    )
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<nav class="mt-4">
+
+<ul class="pagination justify-content-center">
+
+{% if employees.has_prev %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="{{ url_for('employees',
+page=employees.prev_num,
+search=search) }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+<li class="page-item disabled">
+
+<span class="page-link">
+
+Page {{ employees.page }} of {{ employees.pages }}
+
+</span>
+
+</li>
+
+{% if employees.has_next %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="{{ url_for('employees',
+page=employees.next_num,
+search=search) }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+</div>
+
+{% endblock %}

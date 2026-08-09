@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+Employee ID Card
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-dark text-white text-center">
+
+                    <h3>Employee ID Card</h3>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    {% if employee.photo %}
+
+                        <img src="{{ url_for('static', filename='uploads/' + employee.photo) }}"
+                             width="150"
+                             height="150"
+                             class="rounded-circle border border-3 mb-3">
+
+                    {% else %}
+
+                        <img src="https://via.placeholder.com/150"
+                             class="rounded-circle mb-3">
+
+                    {% endif %}
+
+                    <h4>{{ employee.first_name }} {{ employee.last_name }}</h4>
+
+                    <hr>
+
+                    <p><strong>ID :</strong> {{ employee.id }}</p>
+
+                    <p><strong>Email :</strong> {{ employee.email }}</p>
+
+                    <p><strong>Department :</strong> {{ employee.department }}</p>
+
+                    <p><strong>Designation :</strong> {{ employee.designation }}</p>
+
+                    <p><strong>Role :</strong> {{ employee.role }}</p>
+
+                    <p><strong>Status :</strong>
+
+                        {% if employee.status=="Active" %}
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        {% endif %}
+
+                    </p>
+
+                    <a href="{{ url_for('employees') }}"
+                       class="btn btn-primary mt-3">
+                        Back
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

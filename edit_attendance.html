@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Attendance
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Edit Attendance</h2>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label>Employee</label>
+
+                <select name="employee_id" class="form-control" required>
+
+                    {% for employee in employees %}
+
+                    <option value="{{ employee.id }}"
+                        {% if employee.id == attendance.employee_id %}
+                        selected
+                        {% endif %}>
+
+                        {{ employee.first_name }} {{ employee.last_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    name="date"
+                    class="form-control"
+                    value="{{ attendance.date }}"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Status</label>
+
+                <select name="status" class="form-control">
+
+                    <option value="Present"
+                        {% if attendance.status=="Present" %}
+                        selected
+                        {% endif %}>
+                        Present
+                    </option>
+
+                    <option value="Absent"
+                        {% if attendance.status=="Absent" %}
+                        selected
+                        {% endif %}>
+                        Absent
+                    </option>
+
+                    <option value="Late"
+                        {% if attendance.status=="Late" %}
+                        selected
+                        {% endif %}>
+                        Late
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-success">
+                Update Attendance
+            </button>
+
+            <a href="/attendance" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

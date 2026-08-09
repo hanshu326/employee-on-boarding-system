@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}
+Employee ID Card
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow mx-auto" style="max-width:400px;">
+
+        <div class="card-header bg-primary text-white text-center">
+
+            <h3>ABC Company Pvt Ltd</h3>
+            <small>Employee Identity Card</small>
+
+        </div>
+
+        <div class="card-body text-center">
+
+            {% if employee.photo %}
+
+            <img src="{{ url_for('static', filename='uploads/' + employee.photo) }}"
+                 width="120"
+                 height="120"
+                 class="rounded-circle border mb-3">
+
+            {% else %}
+
+            <img src="{{ url_for('static', filename='images/default.png') }}"
+                 width="120"
+                 height="120"
+                 class="rounded-circle border mb-3">
+
+            {% endif %}
+
+            <h4>{{ employee.first_name }} {{ employee.last_name }}</h4>
+
+            <hr>
+
+            <p><strong>Employee ID:</strong> EMP{{ employee.id }}</p>
+
+            <p><strong>Department:</strong> {{ employee.department }}</p>
+
+            <p><strong>Designation:</strong> {{ employee.designation }}</p>
+
+            <p><strong>Email:</strong> {{ employee.email }}</p>
+
+            <p><strong>Phone:</strong> {{ employee.phone }}</p>
+
+            <p>
+                <span class="badge bg-success">
+                    {{ employee.status }}
+                </span>
+            </p>
+
+        </div>
+
+        <div class="card-footer text-center">
+
+            <button class="btn btn-primary" onclick="window.print()">
+                🖨 Print ID Card
+            </button>
+
+            <a href="/employees" class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

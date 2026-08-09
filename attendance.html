@@ -1,0 +1,143 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Attendance
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Attendance Management</h2>
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label>Employee</label>
+
+                    <select name="employee_id" class="form-control" required>
+
+                        <option value="">Select Employee</option>
+
+                        {% for employee in employees %}
+
+                        <option value="{{ employee.id }}">
+                            {{ employee.first_name }} {{ employee.last_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label>Date</label>
+
+                    <input
+                        type="date"
+                        name="date"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label>Status</label>
+
+                    <select name="status" class="form-control">
+
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option>Late</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary">
+                Mark Attendance
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+        Attendance Records
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in attendance_list %}
+
+                <tr>
+
+                    <td>
+                        {{ record.employee.first_name }}
+                        {{ record.employee.last_name }}
+                    </td>
+
+                    <td>{{ record.date }}</td>
+
+                    <td>{{ record.status }}</td>
+
+                    <td>
+                        <a href="/edit_attendance/{{ record.id }}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+    <a href="/delete_attendance/{{ record.id }}"
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Delete this attendance record?')">
+
+        Delete
+
+    </a>
+
+</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

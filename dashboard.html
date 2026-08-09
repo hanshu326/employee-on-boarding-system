@@ -1,0 +1,373 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Card -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <h2>Welcome, {{ username }} 👋</h2>
+
+        <p class="text-muted">
+            Role: <strong>{{ role }}</strong>
+        </p>
+
+        <p class="text-muted">
+            📅 {{ today }}
+        </p>
+
+    </div>
+
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-primary text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Employees</h5>
+
+                <h2>{{ total_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-success text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Departments</h5>
+
+                <h2>{{ total_departments }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-warning text-dark shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Active Employees</h5>
+
+                <h2>{{ active_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-dark text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Logged In User</h5>
+
+                <h4>{{ username }}</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row mt-3">
+
+    <div class="col-md-6">
+
+        <div class="card bg-info text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>New Employees This Month</h5>
+
+                <h2>{{ new_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card bg-secondary text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Top Department</h5>
+
+                <h2>{{ top_department }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Quick Actions -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        Quick Actions
+
+    </div>
+
+    <div class="card-body">
+
+        <a href="/add_employee" class="btn btn-primary me-2 mb-2">
+            ➕ Add Employee
+        </a>
+
+        <a href="/employees" class="btn btn-success me-2 mb-2">
+            👥 Employees
+        </a>
+
+        <a href="/departments" class="btn btn-warning me-2 mb-2">
+            🏢 Departments
+        </a>
+
+        <a href="/reports" class="btn btn-info mb-2">
+            📊 Reports
+        </a>
+
+        <a href="/leave" class="btn btn-danger me-2 mb-2">
+            📝 Leave
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Recent Employees -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        Recent Employees
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for employee in recent_employees %}
+
+                <tr>
+
+    
+
+                    <td>
+
+                        {% if employee.photo %}
+
+                            <img src="{{ url_for('static', filename='uploads/' + employee.photo) }}"
+                                 width="50"
+                                 height="50"
+                                 class="rounded-circle">
+
+                        {% else %}
+
+                            No Photo
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ employee.first_name }} {{ employee.last_name }}</td>
+
+                    <td>{{ employee.department }}</td>
+
+                    <td>
+
+                        {% if employee.status == "Active" %}
+
+                            <span class="badge bg-success">Active</span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">Inactive</span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Employee Statistics
+
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="employeeChart"></canvas>
+        <hr>
+
+<h5 class="text-center mt-4">
+Employees by Department
+</h5>
+
+<canvas id="departmentChart"></canvas>
+    </div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-success text-white">
+        Employee Status Distribution
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="statusChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById("employeeChart");
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: ["Employees", "Departments", "Active Employees"],
+        datasets: [{
+            data: [
+                {{ total_employees }},
+                {{ total_departments }},
+                {{ active_employees }}
+            ],
+            backgroundColor: [
+                "#0d6efd",
+                "#198754",
+                "#ffc107"
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+const statusCtx = document.getElementById("statusChart");
+
+new Chart(statusCtx, {
+    type: "pie",
+    data: {
+        labels: ["Active", "Inactive"],
+        datasets: [{
+            data: [
+                {{ active_count }},
+                {{ inactive_count }}
+            ],
+            backgroundColor: [
+                "#198754",
+                "#dc3545"
+            ]
+        }]
+    }
+});
+
+const deptCtx = document.getElementById("departmentChart");
+
+new Chart(deptCtx, {
+    type: "pie",
+    data: {
+        labels: {{ department_names|tojson }},
+        datasets: [{
+            data: {{ department_counts|tojson }},
+            backgroundColor: [
+                "#0d6efd",
+                "#198754",
+                "#ffc107",
+                "#dc3545",
+                "#6f42c1",
+                "#fd7e14",
+                "#20c997"
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+</script>
+
+{% endblock %}

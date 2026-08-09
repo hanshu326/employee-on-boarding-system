@@ -1,0 +1,172 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Departments
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-3">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+     
+        <div class="row g-3">
+            <!-- Search -->
+<div class="mb-3">
+
+    <input type="text"
+           id="departmentSearch"
+           class="form-control"
+           placeholder="🔍 Search department, manager or location..."
+           onkeyup="searchDepartments()">
+
+</div>
+
+        </div>
+        <div>
+            <h2 class="mb-1">🏢 Departments</h2>
+            <p class="text-muted mb-0">
+                Manage company departments
+            </p>
+        </div>
+
+        {% if session.get("role") == "Admin" %}
+        <a href="{{ url_for('add_department') }}"
+           class="btn btn-primary">
+            ➕ Add Department
+        </a>
+        {% endif %}
+
+    </div>
+
+
+    <!-- Departments -->
+    <div class="row g-3">
+
+        {% if departments %}
+
+            {% for department in departments %}
+
+            <div class="col-lg-4 col-md-6 department-card"></div>
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <div class="bg-primary text-white rounded-circle
+                                        d-flex align-items-center justify-content-center"
+                                 style="width:55px;height:55px;font-size:25px;">
+                                🏢
+                            </div>
+
+                            <div class="ms-3">
+
+                                <h5 class="mb-1">
+                                    {{ department.department_name }}
+                                </h5>
+
+                                <small class="text-muted">
+                                    Department #{{ department.id }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <p class="mb-2">
+                            <strong>👤 Manager:</strong>
+                            {{ department.manager }}
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>📍 Location:</strong>
+                            {{ department.location }}
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>👥 Employees:</strong>
+                            <span class="badge bg-info">
+                                {{ department.employee_count }}
+                            </span>
+                        </p>
+
+
+                        {% if session.get("role") == "Admin" %}
+
+                        <div class="d-flex gap-2">
+
+                            <a href="{{ url_for('edit_department',
+                                                id=department.id) }}"
+                               class="btn btn-warning btn-sm">
+                                ✏️ Edit
+                            </a>
+
+                            <a href="{{ url_for('delete_department',
+                                                id=department.id) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this department?');">
+                                🗑️ Delete
+                            </a>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="col-12">
+
+                <div class="alert alert-info text-center">
+                    No departments found.
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function searchDepartments() {
+
+    let input = document.getElementById("departmentSearch");
+
+    let searchText = input.value.toLowerCase();
+
+    let cards = document.querySelectorAll(".department-card");
+
+    cards.forEach(function(card) {
+
+        let text = card.innerText.toLowerCase();
+
+        if (text.includes(searchText)) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

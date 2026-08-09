@@ -1,0 +1,196 @@
+ {% extends "base.html" %}
+
+{% block title %}Leave Management{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <!-- Leave Form -->
+        <div class="col-lg-4">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">📝 Apply Leave</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label">Employee</label>
+
+                            <select class="form-select" name="employee_id" required>
+
+                                <option value="">Select Employee</option>
+
+                                {% for employee in employees %}
+                                <option value="{{ employee.id }}">
+                                    {{ employee.first_name }} {{ employee.last_name }}
+                                </option>
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Leave Type</label>
+
+                            <select class="form-select" name="leave_type">
+
+                                <option>Casual Leave</option>
+                                <option>Sick Leave</option>
+                                <option>Vacation</option>
+                                <option>Emergency Leave</option>
+
+                            </select>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <label class="form-label">From</label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    name="from_date"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">To</label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    name="to_date"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3">
+
+                            <label class="form-label">Reason</label>
+
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                name="reason"
+                                required></textarea>
+
+                        </div>
+
+                        <button class="btn btn-success w-100 mt-4">
+                            Apply Leave
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Leave Table -->
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">📋 Leave Requests</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead class="table-primary">
+
+                                <tr>
+
+                                    <th>Employee</th>
+                                    <th>Type</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for leave in leave_list %}
+
+                                <tr>
+
+                                    <td>{{ leave.employee.first_name }} {{ leave.employee.last_name }}</td>
+
+                                    <td>{{ leave.leave_type }}</td>
+
+                                    <td>{{ leave.from_date }}</td>
+
+                                    <td>{{ leave.to_date }}</td>
+
+                                    <td>{{ leave.reason }}</td>
+
+                                    <td>
+
+                                        {% if leave.status=="Approved" %}
+                                            <span class="badge bg-success">Approved</span>
+
+                                        {% elif leave.status=="Rejected" %}
+                                            <span class="badge bg-danger">Rejected</span>
+
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        <a href="/approve_leave/{{ leave.id }}" class="btn btn-success btn-sm">Approve</a>
+
+                                        <a href="/reject_leave/{{ leave.id }}" class="btn btn-warning btn-sm">Reject</a>
+
+                                        <a href="/delete_leave/{{ leave.id }}"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Delete this leave request?')">
+                                           Delete
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

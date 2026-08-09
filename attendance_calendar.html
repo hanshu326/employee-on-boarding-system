@@ -1,0 +1,230 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Attendance
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>📅 Attendance</h2>
+            <p class="text-muted">Manage employee attendance</p>
+        </div>
+    </div>
+
+
+    <!-- Mark Attendance -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">📝 Mark Attendance</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <!-- Employee -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Employee
+                        </label>
+
+                        <select name="employee_id"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Employee
+                            </option>
+
+                            {% for employee in employees %}
+
+                            <option value="{{ employee.id }}">
+
+                                {{ employee.first_name }}
+                                {{ employee.last_name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Date -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Date
+                        </label>
+
+                        <input type="date"
+                               name="date"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <!-- Status -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Status
+                        </label>
+
+                        <select name="status"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Status
+                            </option>
+
+                            <option value="Present">
+                                🟢 Present
+                            </option>
+
+                            <option value="Absent">
+                                🔴 Absent
+                            </option>
+
+                            <option value="Leave">
+                                🟡 Leave
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    💾 Save Attendance
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Attendance History -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+                📋 Attendance History
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ record.employee.first_name }}
+                                {{ record.employee.last_name }}
+
+                            </td>
+
+                            <td>
+                                {{ record.date }}
+                            </td>
+
+                            <td>
+
+                                {% if record.status == "Present" %}
+
+                                    <span class="badge bg-success">
+                                        🟢 Present
+                                    </span>
+
+                                {% elif record.status == "Absent" %}
+
+                                    <span class="badge bg-danger">
+                                        🔴 Absent
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        🟡 Leave
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="3"
+                                class="text-center text-muted">
+
+                                No attendance records yet.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

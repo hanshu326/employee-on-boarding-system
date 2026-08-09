@@ -1,0 +1,66 @@
+ {% extends "base.html" %}
+
+{% block title %}
+Edit Employee
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Edit Employee</h2>
+
+    <form action="/edit_employee/{{ employee.id }}" method="POST">
+
+        <label>First Name</label>
+        <input type="text" name="first_name" value="{{ employee.first_name }}" required>
+
+        <label>Last Name</label>
+        <input type="text" name="last_name" value="{{ employee.last_name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ employee.email }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ employee.phone }}" required>
+
+        <label>Department</label>
+        <select name="department">
+
+            <option value="HR" {% if employee.department=="HR" %}selected{% endif %}>HR</option>
+
+            <option value="IT" {% if employee.department=="IT" %}selected{% endif %}>IT</option>
+
+            <option value="Finance" {% if employee.department=="Finance" %}selected{% endif %}>Finance</option>
+
+            <option value="Marketing" {% if employee.department=="Marketing" %}selected{% endif %}>Marketing</option>
+
+        </select>
+
+        <label>Designation</label>
+        <input type="text" name="designation" value="{{ employee.designation }}" required>
+
+        <label>Joining Date</label>
+        <input type="date" name="joining_date" value="{{ employee.joining_date }}" required>
+
+        <label>Status</label>
+
+        <select name="status">
+
+            <option value="Active" {% if employee.status=="Active" %}selected{% endif %}>Active</option>
+
+            <option value="On Leave" {% if employee.status=="On Leave" %}selected{% endif %}>On Leave</option>
+
+            <option value="Resigned" {% if employee.status=="Resigned" %}selected{% endif %}>Resigned</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Update Employee</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

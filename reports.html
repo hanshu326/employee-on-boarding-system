@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Reports Dashboard</h2>
+
+<!-- Summary Cards -->
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card bg-primary text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Employees</h5>
+
+                <h2>{{ total_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card bg-success text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Active Employees</h5>
+
+                <h2>{{ active_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <div class="card bg-warning text-dark shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Departments</h5>
+
+                <h2>{{ total_departments }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Download Buttons -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        Download Reports
+
+    </div>
+
+    <div class="card-body">
+
+        <a href="/export_excel" class="btn btn-success me-2">
+            📗 Download Excel
+        </a>
+
+        <a href="/export_pdf" class="btn btn-danger">
+            📕 Download PDF
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Statistics Chart -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Company Statistics
+
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="reportChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById("reportChart");
+
+new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "Employees",
+
+            "Departments",
+
+            "Active"
+
+        ],
+
+        datasets: [{
+
+            data: [
+
+                {{ total_employees }},
+
+                {{ total_departments }},
+
+                {{ active_employees }}
+
+            ],
+
+            backgroundColor: [
+
+                "#0d6efd",
+
+                "#198754",
+
+                "#ffc107"
+
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
